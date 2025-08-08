@@ -1,0 +1,207 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Mis Tareas</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="logout()" class="logout-button">
+        <ion-icon
+          name="log-out-outline"
+          slot="icon-only"
+          color="light"
+          size="large"
+        >
+        </ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Header con estadísticas -->
+  <div class="estadisticas-header">
+    <ion-grid>
+      <ion-row>
+        <ion-col size="3">
+          <div class="stat-card">
+            <div class="stat-number">{{ estadisticas.total }}</div>
+            <div class="stat-label">Total</div>
+          </div>
+        </ion-col>
+        <ion-col size="3">
+          <div class="stat-card">
+            <div class="stat-number text-success">
+              {{ estadisticas.completadas }}
+            </div>
+            <div class="stat-label">Completadas</div>
+          </div>
+        </ion-col>
+        <ion-col size="3">
+          <div class="stat-card">
+            <div class="stat-number text-warning">
+              {{ estadisticas.enProgreso }}
+            </div>
+            <div class="stat-label">En Progreso</div>
+          </div>
+        </ion-col>
+        <ion-col size="3">
+          <div class="stat-card">
+            <div class="stat-number text-danger">
+              {{ estadisticas.vencidas }}
+            </div>
+            <div class="stat-label">Vencidas</div>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <!-- Filtros -->
+  <div class="filtros-container">
+    <ion-segment [(ngModel)]="filtroActual" (ionChange)="aplicarFiltro()">
+      <ion-segment-button value="todas">
+        <ion-label>Todas</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="pendiente">
+        <ion-label>Pendientes</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="en-progreso">
+        <ion-label>En Progreso</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="completada">
+        <ion-label>Completadas</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </div>
+
+  <!-- Refresher -->
+  <ion-refresher slot="fixed" (ionRefresh)="refrescar($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Lista de tareas -->
+  <div class="tareas-container">
+    @if (tareasFiltradas.length === 0) {
+    <div class="empty-state">
+      <ion-icon name="clipboard-outline" size="large"></ion-icon>
+      <h2>No hay tareas</h2>
+      <p>
+        @if (filtroActual === 'todas') { ¡Comienza creando tu primera tarea! }
+        @else { No hay tareas en esta categoría }
+      </p>
+    </div>
+    } @else { @for (tarea of tareasFiltradas; track tarea.id) {
+    <ion-card
+      class="tarea-card"
+      [class.vencida]="estaVencida(tarea)"
+      [class.completada]="tarea.estado === 'completada'"
+    >
+      <ion-card-content>
+        <!-- Header de la tarea -->
+        <div class="tarea-header">
+          <div class="tarea-info">
+            <h2>{{ tarea.nombre }}</h2>
+            <div class="badges">
+              <ion-chip [color]="getColorEstado(tarea.estado)">
+                <ion-icon [name]="getIconoEstado(tarea.estado)"></ion-icon>
+                <ion-label>{{ tarea.estado | titlecase }}</ion-label>
+              </ion-chip>
+              <ion-chip [color]="getColorPrioridad(tarea.prioridad)">
+                <ion-label>{{ tarea.prioridad | titlecase }}</ion-label>
+              </ion-chip>
+            </div>
+          </div>
+
+          <ion-button
+            fill="clear"
+            color="medium"
+            (click)="mostrarOpcionesTarea(tarea)"
+          >
+            <ion-icon name="ellipsis-vertical" slot="icon-only"></ion-icon>
+          </ion-button>
+        </div>
+
+        <!-- Descripción -->
+        @if (tarea.descripcion) {
+        <p class="tarea-descripcion">{{ tarea.descripcion }}</p>
+        }
+
+        <!-- Fechas y categoría -->
+        <div class="tarea-meta">
+          <div class="meta-item">
+            <ion-icon name="calendar"></ion-icon>
+            <span>Creada: {{ formatearFecha(tarea.fechaCreacion) }}</span>
+          </div>
+
+          @if (tarea.fechaVencimiento) {
+          <div
+            class="meta-item"
+            [class.vencimiento-alerta]="estaVencida(tarea)"
+          >
+            <ion-icon name="alarm"></ion-icon>
+            <span>Vence: {{ formatearFecha(tarea.fechaVencimiento) }}</span>
+            @if (estaVencida(tarea)) {
+            <ion-icon name="warning" color="danger"></ion-icon>
+            }
+          </div>
+          } @if (tarea.categoria) {
+          <div class="meta-item">
+            <ion-icon name="pricetag"></ion-icon>
+            <span>{{ tarea.categoria }}</span>
+          </div>
+          }
+        </div>
+
+        <!-- Acciones rápidas -->
+        <div class="acciones-rapidas">
+          @if (tarea.estado !== 'completada') {
+          <ion-button
+            size="small"
+            fill="outline"
+            color="success"
+            (click)="cambiarEstado(tarea.id!, 'completada')"
+          >
+            <ion-icon name="checkmark" slot="start"></ion-icon>
+            Completar
+          </ion-button>
+          } @if (tarea.estado !== 'en-progreso') {
+          <ion-button
+            size="small"
+            fill="outline"
+            color="warning"
+            (click)="cambiarEstado(tarea.id!, 'en-progreso')"
+          >
+            <ion-icon name="play" slot="start"></ion-icon>
+            Iniciar
+          </ion-button>
+          }
+
+          <ion-button
+            size="small"
+            fill="outline"
+            (click)="abrirModalEditar(tarea)"
+          >
+            <ion-icon name="create" slot="start"></ion-icon>
+            Editar
+          </ion-button>
+
+          <ion-button
+            size="small"
+            fill="outline"
+            color="danger"
+            (click)="confirmarEliminar(tarea)"
+          >
+            <ion-icon name="trash" slot="start"></ion-icon>
+            Eliminar
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+    } }
+  </div>
+
+  <!-- Botón flotante para agregar tarea -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button color="primary" (click)="abrirModalCrear()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

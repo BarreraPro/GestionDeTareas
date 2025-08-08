@@ -1,0 +1,286 @@
+// Estadísticas header
+.estadisticas-header {
+  background: linear-gradient(
+    135deg,
+    var(--ion-color-primary) 0%,
+    var(--ion-color-primary-shade) 100%
+  );
+  color: white;
+  padding: 16px;
+  margin-bottom: 16px;
+
+  .stat-card {
+    text-align: center;
+
+    .stat-number {
+      font-size: 1.8em;
+      font-weight: bold;
+      margin-bottom: 4px;
+
+      &.text-success {
+        color: var(--ion-color-success);
+      }
+      &.text-warning {
+        color: var(--ion-color-warning);
+      }
+      &.text-danger {
+        color: var(--ion-color-danger);
+      }
+    }
+
+    .stat-label {
+      font-size: 0.8em;
+      opacity: 0.9;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+  }
+}
+
+// Filtros
+.filtros-container {
+  padding: 0 16px 16px 16px;
+
+  ion-segment {
+    --background: var(--ion-color-light);
+  }
+}
+
+// Container de tareas
+.tareas-container {
+  padding: 0 16px 80px 16px; // Espacio para el FAB
+}
+
+// Estado vacío
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--ion-color-medium);
+
+  ion-icon {
+    font-size: 64px;
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    margin: 16px 0 8px 0;
+    color: var(--ion-color-dark);
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.9em;
+  }
+}
+
+// Tarjetas de tareas
+.tarea-card {
+  margin-bottom: 16px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  }
+
+  &.completada {
+    opacity: 0.7;
+
+    .tarea-header h2 {
+      text-decoration: line-through;
+      color: var(--ion-color-medium);
+    }
+  }
+
+  &.vencida {
+    border-left: 4px solid var(--ion-color-danger);
+    background: linear-gradient(
+      90deg,
+      rgba(var(--ion-color-danger-rgb), 0.05) 0%,
+      transparent 100%
+    );
+  }
+
+  ion-card-content {
+    padding: 16px;
+  }
+}
+
+// Header de la tarea
+.tarea-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+
+  .tarea-info {
+    flex: 1;
+
+    h2 {
+      margin: 0 0 8px 0;
+      font-size: 1.2em;
+      font-weight: 600;
+      color: var(--ion-color-dark);
+    }
+
+    .badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+
+      ion-chip {
+        font-size: 0.75em;
+        height: 28px;
+
+        ion-icon {
+          font-size: 14px;
+        }
+      }
+    }
+  }
+}
+
+// Descripción
+.tarea-descripcion {
+  margin: 0 0 12px 0;
+  color: var(--ion-color-medium-shade);
+  line-height: 1.4;
+  font-size: 0.9em;
+}
+
+// Metadatos
+.tarea-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85em;
+    color: var(--ion-color-medium-shade);
+
+    ion-icon {
+      font-size: 16px;
+      color: var(--ion-color-medium);
+    }
+
+    &.vencimiento-alerta {
+      color: var(--ion-color-danger);
+
+      ion-icon {
+        color: var(--ion-color-danger);
+      }
+    }
+  }
+}
+
+// Acciones rápidas
+.acciones-rapidas {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+
+  ion-button {
+    --border-radius: 20px;
+    height: 32px;
+    font-size: 0.8em;
+
+    ion-icon {
+      font-size: 16px;
+    }
+  }
+}
+
+// Responsividad
+@media (max-width: 768px) {
+  .estadisticas-header {
+    .stat-card {
+      .stat-number {
+        font-size: 1.5em;
+      }
+
+      .stat-label {
+        font-size: 0.7em;
+      }
+    }
+  }
+
+  .tarea-header {
+    .tarea-info h2 {
+      font-size: 1.1em;
+    }
+  }
+
+  .acciones-rapidas {
+    ion-button {
+      flex: 1;
+      min-width: 0;
+
+      ion-label {
+        font-size: 0.75em;
+      }
+    }
+  }
+}
+
+// Animaciones
+@keyframes slideInUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.tarea-card {
+  animation: slideInUp 0.3s ease-out;
+}
+
+// Estados de las tareas
+.estado-completada {
+  color: var(--ion-color-success);
+}
+
+.estado-en-progreso {
+  color: var(--ion-color-warning);
+}
+
+.estado-pendiente {
+  color: var(--ion-color-medium);
+}
+
+// Prioridades
+.prioridad-alta {
+  color: var(--ion-color-danger);
+}
+
+.prioridad-media {
+  color: var(--ion-color-warning);
+}
+
+.prioridad-baja {
+  color: var(--ion-color-success);
+}
+.logout-button {
+  --padding-start: 12px;
+  --padding-end: 12px;
+
+  ion-icon {
+    font-size: 26px;
+    opacity: 0.9;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover ion-icon {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}

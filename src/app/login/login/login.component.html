@@ -1,0 +1,87 @@
+<ion-content class="ion-padding">
+  <div class="login-container">
+    <form [formGroup]="loginForm" (ngSubmit)="login()">
+      <!-- Campo Email -->
+      <ion-item lines="full" class="form-item">
+        <ion-label position="floating">Email</ion-label>
+        <ion-input
+          type="email"
+          formControlName="email"
+          required
+          autocomplete="username"
+          [class.ion-invalid]="email?.invalid && email?.touched"
+          [class.ion-valid]="email?.valid && email?.touched"
+        ></ion-input>
+      </ion-item>
+
+      <!-- Errores de Email -->
+      @if (email?.invalid && email?.touched) {
+      <div class="error-container">
+        @if (email?.errors?.['required']) {
+        <ion-text color="danger">
+          <small>El email es obligatorio.</small>
+        </ion-text>
+        } @if (email?.errors?.['email']) {
+        <ion-text color="danger">
+          <small>Email no válido.</small>
+        </ion-text>
+        }
+      </div>
+      }
+
+      <!-- Campo Contraseña -->
+      <ion-item lines="full" class="form-item">
+        <ion-label position="floating">Contraseña</ion-label>
+        <ion-input
+          type="password"
+          formControlName="password"
+          required
+          autocomplete="current-password"
+          [class.ion-invalid]="password?.invalid && password?.touched"
+          [class.ion-valid]="password?.valid && password?.touched"
+        ></ion-input>
+      </ion-item>
+
+      <!-- Errores de Contraseña -->
+      @if (password?.invalid && password?.touched) {
+      <div class="error-container">
+        @if (password?.errors?.['required']) {
+        <ion-text color="danger">
+          <small>La contraseña es obligatoria.</small>
+        </ion-text>
+        } @if (password?.errors?.['minlength']) {
+        <ion-text color="danger">
+          <small>La contraseña debe tener al menos 6 caracteres.</small>
+        </ion-text>
+        } @if (password?.errors?.['maxlength']) {
+        <ion-text color="danger">
+          <small>La contraseña no puede exceder los 12 caracteres.</small>
+        </ion-text>
+        }
+      </div>
+      }
+
+      <!-- Botón de Login -->
+      <ion-button
+        expand="block"
+        type="submit"
+        [disabled]="loginForm.invalid"
+        class="login-button"
+      >
+        <ion-icon name="log-in-outline" slot="start"></ion-icon>
+        Entrar
+      </ion-button>
+    </form>
+
+    <!-- Botón de Registro -->
+    <ion-button
+      expand="block"
+      fill="clear"
+      (click)="navegarSignup()"
+      class="signup-button"
+    >
+      <ion-icon name="person-add-outline" slot="start"></ion-icon>
+      ¿No tienes cuenta? Regístrate aquí
+    </ion-button>
+  </div>
+</ion-content>

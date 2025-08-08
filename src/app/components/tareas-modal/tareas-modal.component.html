@@ -1,0 +1,102 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ tituloModal }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="dismiss()">
+        <ion-icon slot="icon-only" name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="tareaForm" (ngSubmit)="onSubmit()">
+    <ion-item>
+      <ion-label position="floating"
+        >Nombre <ion-text color="danger">*</ion-text></ion-label
+      >
+      <ion-input formControlName="nombre" type="text"></ion-input>
+    </ion-item>
+
+    @if (nombre?.invalid && (nombre?.dirty || nombre?.touched)) {
+    <ion-note color="danger">
+      @if (nombre?.errors?.['required']) {
+      <span>El nombre es requerido</span>
+      } @if (nombre?.errors?.['minlength']) {
+      <span>Mínimo 3 caracteres</span>
+      } @if (nombre?.errors?.['maxlength']) {
+      <span>Máximo 50 caracteres</span>
+      }
+    </ion-note>
+    }
+
+    <ion-item>
+      <ion-label position="floating">Descripción</ion-label>
+      <ion-textarea formControlName="descripcion" rows="3"></ion-textarea>
+    </ion-item>
+
+    @if (descripcion?.invalid && (descripcion?.dirty || descripcion?.touched)) {
+    <ion-note color="danger">
+      @if (descripcion?.errors?.['maxlength']) {
+      <span>Máximo 200 caracteres</span>
+      }
+    </ion-note>
+    }
+
+    <ion-item>
+      <ion-label position="floating">Fecha de vencimiento</ion-label>
+      <ion-datetime-button datetime="datetime"></ion-datetime-button>
+      <ion-modal [keepContentsMounted]="true">
+        <ng-template>
+          <ion-datetime
+            formControlName="fechaVencimiento"
+            id="datetime"
+            [min]="minDate"
+            presentation="date"
+            showDefaultButtons="true"
+          ></ion-datetime>
+        </ng-template>
+      </ion-modal>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Estado</ion-label>
+      <ion-select formControlName="estado" interface="popover">
+        @for (estado of estados; track estado.value) {
+        <ion-select-option [value]="estado.value">
+          {{ estado.label }}
+        </ion-select-option>
+        }
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Prioridad</ion-label>
+      <ion-select formControlName="prioridad" interface="popover">
+        @for (prioridad of prioridades; track prioridad.value) {
+        <ion-select-option [value]="prioridad.value">
+          {{ prioridad.label }}
+        </ion-select-option>
+        }
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Categoría</ion-label>
+      <ion-input formControlName="categoria" type="text"></ion-input>
+    </ion-item>
+
+    <ion-button
+      type="submit"
+      expand="block"
+      class="ion-margin-top"
+      [disabled]="tareaForm.invalid || isSubmitting"
+    >
+      @if (isSubmitting) {
+      <ion-spinner name="crescent"></ion-spinner>
+      } @if (!isSubmitting) {
+      <span>{{ textoBoton }}</span>
+      }
+    </ion-button>
+  </form>
+</ion-content>

@@ -1,0 +1,39 @@
+:host {
+  ion-content {
+    --background: var(--ion-color-light);
+  }
+
+  ion-item {
+    --background: transparent;
+    --padding-start: 0;
+    --inner-padding-end: 0;
+    margin-bottom: 16px;
+  }
+
+  ion-note {
+    display: block;
+    margin-top: -12px;
+    margin-bottom: 16px;
+    font-size: 14px;
+  }
+
+  ion-button {
+    --border-radius: 8px;
+    height: 48px;
+    font-weight: 600;
+  }
+
+  ion-datetime-button {
+    margin-top: 8px;
+  }
+
+  ion-textarea {
+    --padding-start: 0;
+    --padding-end: 0;
+  }
+
+  form {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}

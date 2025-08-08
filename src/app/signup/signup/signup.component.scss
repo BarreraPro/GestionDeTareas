@@ -1,0 +1,419 @@
+// Signup Page Styles
+ion-content {
+  .signup-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 1.5rem 1rem;
+
+    form {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      margin-bottom: 1rem;
+
+      &::before {
+        content: "👋 ¡Regístrate!";
+        display: block;
+        text-align: center;
+        font-size: 2rem;
+        font-weight: 700;
+        // color: #4a5568;
+        margin-bottom: 1.5rem;
+      }
+
+      .form-item {
+        --background: transparent;
+        --border-radius: 12px;
+        --padding-start: 0;
+        --padding-end: 0;
+        --padding-top: 0;
+        --padding-bottom: 0;
+        --min-height: auto;
+        margin-bottom: 1.5rem;
+        position: relative;
+
+        // Resetear estilos por defecto de ion-item
+        .item-native {
+          --background: transparent;
+          --border-width: 0;
+          --inner-border-width: 0;
+          padding: 0;
+          margin: 0;
+          min-height: auto;
+        }
+
+        .item-inner {
+          --background: transparent;
+          --border-width: 0;
+          padding: 0;
+          margin: 0;
+        }
+
+        ion-input {
+          --background: #f7fafc;
+          --border-radius: 12px;
+          --padding-start: 1rem;
+          --padding-end: 3rem;
+          --padding-top: 1.2rem;
+          --padding-bottom: 1.2rem;
+          --color: #2d3748;
+          --placeholder-color: #a0aec0;
+          --placeholder-opacity: 1;
+          font-size: 1rem;
+          //  border: 2px solid #e2e8f0;
+          transition: all 0.3s ease;
+          position: relative;
+          min-height: 56px;
+          z-index: 2;
+
+          // Cuando el input tiene foco
+          &.ion-focused {
+            --background: #ffffff;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+          }
+
+          // Cuando el input está lleno y es válido
+          &.ion-valid {
+            border-color: #48bb78;
+            --padding-end: 3.5rem;
+          }
+
+          // Cuando el input tiene error
+          &.ion-invalid {
+            // border-color: #f56565;
+            --padding-end: 3.5rem;
+          }
+        }
+
+        ion-label {
+          //color: #718096;
+          font-weight: 500;
+          font-size: 0.9rem;
+          position: absolute;
+          top: 1.2rem;
+          left: 1rem;
+          z-index: 3;
+          background: transparent;
+          padding: 0 0.3rem;
+          transform: translateY(0) scale(1);
+          transform-origin: left center;
+          transition: all 0.3s cubic-bezier(0.25, 0.8, 0.5, 1);
+          pointer-events: none;
+          margin: 0;
+        }
+
+        // Label cuando el input tiene contenido, foco o es válido
+        &.item-has-value ion-label,
+        &.item-has-focus ion-label,
+        &.ion-valid ion-label {
+          transform: translateY(-2.5rem) scale(0.85);
+          //color: #667eea;
+          font-weight: 600;
+          background: rgba(255, 255, 255, 0.9);
+          border-radius: 4px;
+          backdrop-filter: blur(5px);
+        }
+
+        // // Label cuando hay error
+        // &.ion-invalid ion-label {
+        //   color: #f56565;
+        // }
+
+        // // Label cuando es válido
+        // &.ion-valid ion-label {
+        //   color: #48bb78;
+        // }
+
+        // Iconos de validación
+        &::after {
+          content: "";
+          position: absolute;
+          right: 1rem;
+          top: 50%;
+          transform: translateY(-50%);
+          font-size: 1.2rem;
+          font-weight: bold;
+          z-index: 4;
+          transition: all 0.3s ease;
+        }
+
+        // Checkmark para inputs válidos
+        &.ion-valid::after {
+          content: "✓";
+          color: #48bb78;
+        }
+
+        // Warning para inputs inválidos que han sido tocados
+        &.ion-invalid.ion-touched::after {
+          content: "⚠";
+          color: #f56565;
+        }
+
+        // Estados especiales para mejor UX
+        &.ion-pristine {
+          // No mostrar iconos ni estilos especiales cuando el campo no ha sido tocado
+          &::after {
+            display: none;
+          }
+
+          ion-input {
+            &.ion-valid,
+            &.ion-invalid {
+              border-color: #e2e8f0;
+            }
+          }
+        }
+      }
+
+      .error-container {
+        margin: -1rem 0 1rem 0;
+        padding: 0.6rem 1rem;
+        background: rgba(245, 101, 101, 0.1);
+        border-radius: 8px;
+        opacity: 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: all 0.3s ease;
+
+        // Solo mostrar cuando hay errores y el campo ha sido tocado
+        &.show-error {
+          opacity: 1;
+          max-height: 100px;
+          margin: -0.5rem 0 1rem 0;
+        }
+
+        ion-text {
+          //--color: #f56565;
+
+          small {
+            font-size: 0.8rem;
+            font-weight: 500;
+          }
+        }
+      }
+
+      .signup-button {
+        --background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+        --color: white;
+        --border-radius: 12px;
+        --box-shadow: 0 4px 15px rgba(72, 187, 120, 0.3);
+        --padding-top: 1rem;
+        --padding-bottom: 1rem;
+        margin: 1.5rem 0 0.5rem 0;
+        font-weight: 600;
+        font-size: 1.1rem;
+        text-transform: none;
+        transition: all 0.3s ease;
+
+        &:hover {
+          --box-shadow: 0 6px 20px rgba(72, 187, 120, 0.4);
+          transform: translateY(-2px);
+        }
+
+        &:disabled {
+          --background: #cbd5e0;
+          --box-shadow: none;
+          transform: none;
+        }
+
+        ion-icon {
+          margin-right: 0.5rem;
+          font-size: 1.2rem;
+        }
+      }
+    }
+
+    .login-button {
+      --color: #ffffff;
+      --background: transparent;
+      --border-radius: 12px;
+      font-weight: 500;
+      text-transform: none;
+      transition: all 0.3s ease;
+      margin-top: 0.5rem;
+
+      &:hover {
+        --background: rgba(255, 255, 255, 0.1);
+        --color: #ffffff;
+      }
+
+      ion-icon {
+        margin-right: 0.5rem;
+      }
+    }
+  }
+}
+
+ion-header {
+  ion-toolbar {
+    --background: transparent;
+    --color: white;
+
+    ion-title {
+      font-weight: 700;
+      font-size: 1.4rem;
+    }
+
+    ion-back-button {
+      --color: white;
+      --icon-font-size: 1.5rem;
+    }
+  }
+}
+
+// Animaciones para mejorar la experiencia
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.signup-container form {
+  animation: slideInUp 0.6s ease-out;
+}
+
+.form-item {
+  animation: fadeIn 0.4s ease-out;
+
+  &:nth-child(1) {
+    animation-delay: 0.1s;
+  }
+  &:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+  &:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  &:nth-child(4) {
+    animation-delay: 0.4s;
+  }
+}
+
+// Responsive design
+@media (min-width: 768px) {
+  .signup-container {
+    align-items: center;
+
+    form {
+      width: 100%;
+      max-width: 450px;
+      padding: 2.5rem 2rem;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .signup-container {
+    padding: 1rem 0.5rem;
+
+    form {
+      padding: 1.5rem 1rem;
+      border-radius: 16px;
+
+      .form-item {
+        margin-bottom: 1.2rem;
+
+        ion-label {
+          font-size: 0.85rem;
+        }
+      }
+    }
+  }
+}
+
+// Dark mode support
+@media (prefers-color-scheme: dark) {
+  ion-content {
+    --background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+
+    .signup-container form {
+      background: rgba(26, 32, 44, 0.95);
+
+      &::before {
+        color: #e2e8f0;
+      }
+
+      .form-item {
+        ion-label {
+          color: #e2e8f0;
+
+          &.label-floating {
+            color: #667eea;
+            background: rgba(45, 55, 72, 0.8);
+          }
+        }
+
+        ion-input {
+          --background: #2d3748;
+          --color: #e2e8f0;
+          border-color: #4a5568;
+
+          &.ion-focused {
+            --background: #4a5568;
+            border-color: #667eea;
+          }
+        }
+
+        &.ion-valid ion-label {
+          color: #48bb78;
+        }
+
+        &.ion-invalid ion-label {
+          // color: #f56565;
+        }
+      }
+    }
+
+    .login-button {
+      --color: #e2e8f0;
+
+      &:hover {
+        --background: rgba(45, 55, 72, 0.3);
+        --color: white;
+      }
+    }
+  }
+}
+
+// Classes adicionales para JavaScript
+.form-item {
+  &.touched {
+    &.valid {
+      ion-input {
+        border-color: #48bb78;
+      }
+    }
+
+    &.invalid {
+      ion-input {
+        // border-color: #f56565;
+      }
+    }
+  }
+
+  &.focused {
+    ion-label {
+      transform: translateY(-2.5rem) scale(0.85);
+      color: #667eea;
+    }
+  }
+}

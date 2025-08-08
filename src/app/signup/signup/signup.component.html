@@ -1,0 +1,187 @@
+<!-- <ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/login"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Registro</ion-title>
+  </ion-toolbar>
+</ion-header> -->
+
+<ion-content class="ion-padding">
+  <div class="signup-container">
+    <form [formGroup]="signupForm" (ngSubmit)="signup()">
+      <!-- Campo Nombre -->
+      <ion-item
+        lines="full"
+        class="form-item"
+        [ngClass]="getFieldClasses('name')"
+      >
+        <ion-label position="stacked">Nombre completo</ion-label>
+        <ion-input
+          type="text"
+          formControlName="name"
+          required
+          autocomplete="name"
+          (ionFocus)="onInputFocus('name')"
+          (ionBlur)="onInputBlur('name')"
+          [class.ion-invalid]="shouldShowErrors('name')"
+          [class.ion-valid]="isFieldValid('name')"
+          [class.ion-touched]="isFieldTouched('name')"
+        >
+        </ion-input>
+      </ion-item>
+
+      <!-- Errores de Nombre -->
+      <div
+        class="error-container"
+        [ngClass]="{ 'show-error': shouldShowErrors('name') }"
+      >
+        @if (name?.errors?.['required'] && shouldShowErrors('name')) {
+        <ion-text color="danger">
+          <small>El nombre es obligatorio.</small>
+        </ion-text>
+        } @if (name?.errors?.['minlength'] && shouldShowErrors('name')) {
+        <ion-text color="danger">
+          <small>El nombre debe tener al menos 2 caracteres.</small>
+        </ion-text>
+        }
+      </div>
+
+      <!-- Campo Email -->
+      <ion-item
+        lines="full"
+        class="form-item"
+        [ngClass]="getFieldClasses('email')"
+      >
+        <ion-label position="stacked">Email</ion-label>
+        <ion-input
+          type="email"
+          formControlName="email"
+          required
+          autocomplete="email"
+          (ionFocus)="onInputFocus('email')"
+          (ionBlur)="onInputBlur('email')"
+          [class.ion-invalid]="shouldShowErrors('email')"
+          [class.ion-valid]="isFieldValid('email')"
+          [class.ion-touched]="isFieldTouched('email')"
+        >
+        </ion-input>
+      </ion-item>
+
+      <!-- Errores de Email -->
+      <div
+        class="error-container"
+        [ngClass]="{ 'show-error': shouldShowErrors('email') }"
+      >
+        @if (email?.errors?.['required'] && shouldShowErrors('email')) {
+        <ion-text color="danger">
+          <small>El email es obligatorio.</small>
+        </ion-text>
+        } @if (email?.errors?.['email'] && shouldShowErrors('email')) {
+        <ion-text color="danger">
+          <small>Email no válido.</small>
+        </ion-text>
+        }
+      </div>
+
+      <!-- Campo Contraseña -->
+      <ion-item
+        lines="full"
+        class="form-item"
+        [ngClass]="getFieldClasses('password')"
+      >
+        <ion-label position="stacked">Contraseña</ion-label>
+        <ion-input
+          type="password"
+          formControlName="password"
+          required
+          autocomplete="new-password"
+          (ionFocus)="onInputFocus('password')"
+          (ionBlur)="onInputBlur('password')"
+          [class.ion-invalid]="shouldShowErrors('password')"
+          [class.ion-valid]="isFieldValid('password')"
+          [class.ion-touched]="isFieldTouched('password')"
+        >
+        </ion-input>
+      </ion-item>
+
+      <!-- Errores de Contraseña -->
+      <div
+        class="error-container"
+        [ngClass]="{ 'show-error': shouldShowErrors('password') }"
+      >
+        @if (password?.errors?.['required'] && shouldShowErrors('password')) {
+        <ion-text color="danger">
+          <small>La contraseña es obligatoria.</small>
+        </ion-text>
+        } @if (password?.errors?.['minlength'] && shouldShowErrors('password'))
+        {
+        <ion-text color="danger">
+          <small>La contraseña debe tener al menos 6 caracteres.</small>
+        </ion-text>
+        }
+      </div>
+
+      <!-- Campo Confirmar Contraseña -->
+      <ion-item
+        lines="full"
+        class="form-item"
+        [ngClass]="getFieldClasses('confirmPassword')"
+      >
+        <ion-label position="stacked">Confirmar contraseña</ion-label>
+        <ion-input
+          type="password"
+          formControlName="confirmPassword"
+          required
+          autocomplete="new-password"
+          (ionFocus)="onInputFocus('confirmPassword')"
+          (ionBlur)="onInputBlur('confirmPassword')"
+          [class.ion-invalid]="shouldShowErrors('confirmPassword') || (signupForm.errors?.['passwordMismatch'] && confirmPassword?.touched)"
+          [class.ion-valid]="isFieldValid('confirmPassword') && !signupForm.errors?.['passwordMismatch']"
+          [class.ion-touched]="isFieldTouched('confirmPassword')"
+        >
+        </ion-input>
+      </ion-item>
+
+      <!-- Errores de Confirmar Contraseña -->
+      <div
+        class="error-container"
+        [ngClass]="{ 'show-error': shouldShowErrors('confirmPassword') || (signupForm.errors?.['passwordMismatch'] && confirmPassword?.touched) }"
+      >
+        @if (confirmPassword?.errors?.['required'] &&
+        shouldShowErrors('confirmPassword')) {
+        <ion-text color="danger">
+          <small>Debes confirmar la contraseña.</small>
+        </ion-text>
+        } @if (signupForm.errors?.['passwordMismatch'] &&
+        confirmPassword?.touched) {
+        <ion-text color="danger">
+          <small>Las contraseñas no coinciden.</small>
+        </ion-text>
+        }
+      </div>
+
+      <!-- Botón de Registro -->
+      <ion-button
+        expand="block"
+        type="submit"
+        [disabled]="signupForm.invalid"
+        class="signup-button"
+      >
+        <ion-icon name="person-add-outline" slot="start"></ion-icon>
+        Crear cuenta
+      </ion-button>
+    </form>
+
+    <!-- Botón de Login -->
+    <ion-button
+      expand="block"
+      fill="clear"
+      (click)="navegarLogin()"
+      class="login-button"
+    >
+      <ion-icon name="log-in-outline" slot="start"></ion-icon>
+      ¿Ya tienes cuenta? Inicia sesión
+    </ion-button>
+  </div>
+</ion-content>
